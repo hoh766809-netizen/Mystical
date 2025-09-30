@@ -1,0 +1,257 @@
+<!DOCTYPE html>  <html lang="ar">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <title>MySocial – واجهة فيسبوك مطورة</title>  
+  <style>  
+    body {  
+      margin: 0;  
+      padding: 0;  
+      font-family: Arial, sans-serif;  
+      background-color: #ffe4ec; /* خلفية وردية */  
+      direction: rtl;  
+    }  .app-container {  
+  max-width: 800px;  
+  margin: 0 auto;  
+  background-color: #fff;  
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);  
+}  
+
+header.top-bar {  
+  background-color: #4267B2;  
+  color: white;  
+  padding: 10px 20px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+}  
+
+.top-bar .logo {  
+  font-size: 24px;  
+  font-weight: bold;  
+}  
+
+.search-box input {  
+  width: 200px;  
+  padding: 5px 10px;  
+  border: none;  
+  border-radius: 20px;  
+}  
+
+.top-actions {  
+  display: flex;  
+  align-items: center;  
+  gap: 15px;  
+}  
+
+.top-actions button {  
+  background: transparent;  
+  border: none;  
+  color: white;  
+  font-size: 14px;  
+  cursor: pointer;  
+}  
+
+.profile-menu img {  
+  width: 40px;  
+  height: 40px;  
+  border-radius: 50%;  
+  object-fit: cover;  
+  cursor: pointer;  
+}  
+
+.cover-profile {  
+  position: relative;  
+  width: 100%;  
+  height: 220px;  
+  overflow: hidden;  
+  background-color: #ccc;  
+}  
+
+.cover-profile .cover-photo {  
+  width: 100%;  
+  height: 220px;  
+  object-fit: cover;  
+}  
+
+.profile-info {  
+  position: absolute;  
+  bottom: -60px;  
+  left: 50%;  
+  transform: translateX(-50%);  
+  text-align: center;  
+}  
+
+.profile-photo {  
+  width: 120px;  
+  height: 120px;  
+  border-radius: 50%;  
+  border: 4px solid white;  
+  object-fit: cover;  
+  background-color: #fff;  
+}  
+
+.profile-info h2#profile-username {  
+  margin-top: 10px;  
+  font-size: 22px;  
+  color: #333;  
+}  
+
+.main-content {  
+  padding: 80px 20px 20px 20px;  
+}  
+
+.create-post {  
+  background-color: #fff0f6;  
+  padding: 15px;  
+  border-radius: 12px;  
+  margin-bottom: 20px;  
+}  
+
+.create-post textarea {  
+  width: 100%;  
+  height: 80px;  
+  border: none;  
+  border-radius: 8px;  
+  padding: 10px;  
+  resize: none;  
+  font-size: 16px;  
+}  
+
+.post-controls {  
+  margin-top: 10px;  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+}  
+
+.post-controls input[type="color"] {  
+  width: 40px;  
+  height: 40px;  
+  border: none;  
+  border-radius: 50%;  
+}  
+
+.post-controls button {  
+  padding: 8px 16px;  
+  background-color: #4267B2;  
+  color: white;  
+  border: none;  
+  border-radius: 8px;  
+  cursor: pointer;  
+}  
+
+.post {  
+  background-color: #ffffff;  
+  padding: 18px;  
+  margin-bottom: 20px;  
+  border-radius: 12px;  
+  font-size: 18px;  
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);  
+  text-align: right;  
+}  
+
+.video-section {  
+  margin-top: 40px;  
+}  
+
+.video-section h3 {  
+  text-align: center;  
+  color: #333;  
+}  
+
+.video-grid {  
+  display: grid;  
+  grid-template-columns: 1fr 1fr;  
+  gap: 15px;  
+  padding: 0 10px 30px;  
+}  
+
+.video-grid video {  
+  width: 100%;  
+  border-radius: 12px;  
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);  
+}
+
+  </style>  
+</head>  
+<body>  
+  <div class="app-container">  <!-- الهيدر -->  
+<header class="top-bar">  
+  <div class="logo">MySocial</div>  
+  <div class="search-box">  
+    <input type="text" placeholder="ابحث في MySocial" />  
+  </div>  
+  <div class="top-actions">  
+    <button id="friend-requests-btn">طلبات صداقة</button>  
+    <button id="notifications-btn">الإشعارات</button>  
+    <div class="profile-menu">  
+      <img id="profile-pic-header" src="profile-pic.jpg" alt="Profile" />  
+    </div>  
+  </div>  
+</header>  
+
+<!-- الغلاف والبروفايل -->  
+<div class="cover-profile">  
+  <img class="cover-photo" src="default-cover.jpg" alt="Cover" />  
+  <div class="profile-info">  
+    <img class="profile-photo" src="profile-pic.jpg" alt="User" />  
+    <h2 id="profile-username">اسم المستخدم</h2>  
+  </div>  
+</div>  
+
+<!-- المحتوى -->  
+<main class="main-content">  
+  <!-- إنشاء منشور -->  
+  <div class="create-post">  
+    <textarea id="post-text" placeholder="ماذا يدور في ذهنك؟"></textarea>  
+    <div class="post-controls">  
+      <input type="color" id="post-bg-color" />  
+      <button id="post-btn">نشر</button>  
+    </div>  
+  </div>  
+
+  <!-- المنشورات -->  
+  <div id="posts-container">  
+    <div class="post" style="background-color: #fff3f8;">  
+      <p>👋 مرحبًا بالجميع في MySocial!</p>  
+    </div>  
+    <div class="post" style="background-color: #fce4ec;">  
+      <p>📷 أضفت صورة جديدة للبروفايل</p>  
+    </div>  
+  </div>  
+
+  <!-- فيديوهات تعليمية -->  
+  <section class="video-section">  
+    <h3>🎥 فيديوهات تعليمية</h3>  
+    <div class="video-grid">  
+      <video src="video1.mp4" controls></video>  
+      <video src="video2.mp4" controls></video>  
+    </div>  
+  </section>  
+</main>
+
+  </div>    <script>  
+    const postBtn = document.getElementById("post-btn");  
+    const postText = document.getElementById("post-text");  
+    const postBgColor = document.getElementById("post-bg-color");  
+    const postsContainer = document.getElementById("posts-container");  
+  
+    postBtn.addEventListener("click", () => {  
+      const text = postText.value.trim();  
+      if (!text) return alert("اكتب شيئًا أولاً!");  
+  
+      const post = document.createElement("div");  
+      post.className = "post";  
+      post.style.backgroundColor = postBgColor.value;  
+  
+      const p = document.createElement("p");  
+      p.textContent = text;  
+  
+      post.appendChild(p);  
+      postsContainer.prepend(post);  
+  
+      postText.value = "";  
+    });  
+  </script>  </body>  
+</html
