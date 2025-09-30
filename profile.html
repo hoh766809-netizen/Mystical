@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الملف الشخصي</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f0f2f5;
+      direction: rtl;
+      text-align: center;
+      margin: 0;
+    }
+
+    .profile-container {
+      background-color: white;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .profile-large-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4267B2;
+      margin-bottom: 10px;
+    }
+
+    .username {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .user-info {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .edit-btn {
+      background-color: #4267B2;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .edit-btn:hover {
+      background-color: #365899;
+    }
+
+    .edit-area {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .edit-area input {
+      padding: 6px;
+      width: 70%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .posts {
+      text-align: right;
+      margin-top: 30px;
+    }
+
+    .post {
+      background-color: #e9ebee;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <img src="profile-pic.jpg" alt="صورة المستخدم" class="profile-large-pic">
+    <div class="username" id="username">اسم المستخدم</div>
+    <input type="file" id="uploadPic" accept="image/*" onchange="updateProfilePic()">
+    <div class="user-info">
+      البريد الإلكتروني: <span id="user-email">user@example.com</span><br>
+      الدولة: مصر<br>
+      عدد الأصدقاء: 12 صديقًا
+    </div>
+
+    <button class="edit-btn" onclick="toggleEdit()">تعديل البيانات</button>
+
+    <div class="edit-area" id="edit-area">
+      <input type="text" id="new-name" placeholder="اسم جديد"><br><br>
+      <input type="email" id="new-email" placeholder="بريد إلكتروني جديد"><br><br>
+      <button onclick="saveChanges()" class="edit-btn">حفظ</button>
+    </div>
+  </div>
+
+  <div class="profile-container posts">
+    <h3>منشورات المستخدم</h3>
+    <div class="post">👋 مرحبًا بالجميع في MySocial!</div>
+    <div class="post">📸 أضفت صورة جديدة للبروفايل</div>
+    <div class="post">❤️ أحب هذه المنصة جدًا!</div>
+  </div>
+
+  <script>
+    function toggleEdit() {
+      const area = document.getElementById("edit-area");
+      area.style.display = area.style.display === "block" ? "none" : "block";
+    }
+
+    function saveChanges() {
+      const name = document.getElementById("new-name").value.trim();
+      const email = document.getElementById("new-email").value.trim();
+
+      if (name) {
+        document.getElementById("username").innerText = name;
+      }
+
+      if (email) {
+        document.getElementById("user-email").innerText = email;
+      }
+
+      document.getElementById("edit-area").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
+<script>
+  function updateProfilePic() {
+    const input = document.getElementById('uploadPic');
+    const img = document.getElementById('profileImage');
+
+    const file = input.files[0];
+    if (file) {
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        img.src = e.target.result;
+
+        // حفظ الصورة في localStorage
+        localStorage.setItem('profileImage', e.target.result);
+      }
+
+      reader.readAsDataURL(file);
+    }
+  }
+
+  // عند تحميل الصفحة، شوف لو في صورة محفوظة في localStorage
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedImage = localStorage.getItem('profileImage');
+    if (savedImage) {
+      document.getElementById('profileImage').src = savedImage;
+    }
+  });
+</script>
